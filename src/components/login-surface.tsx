@@ -6,11 +6,6 @@ import { AuthFrame } from "@/components/auth-frame"
 import { buildForgotPasswordPlan, normalizeAccessRequest, safeRedirectPath } from "@/lib/auth-entry"
 import styles from "@/components/auth-surface.module.css"
 
-const demoAccounts = [
-  { label: "Admin", identifier: "admin", password: "Admin123456!" },
-  { label: "Learner", identifier: "learner", password: "Learn123456!" },
-]
-
 const requestRoles = [
   { label: "Learner", value: "learner", Icon: GraduationCap },
   { label: "Teacher", value: "teacher", Icon: School },
@@ -55,14 +50,6 @@ export function LoginSurface() {
     if (nextMode === "request") url.searchParams.set("mode", "request")
     else url.searchParams.delete("mode")
     window.history.replaceState(null, "", `${url.pathname}${url.search}${url.hash}`)
-  }
-
-  function applyDemoAccount(account: (typeof demoAccounts)[number]) {
-    if (pending.current) return
-    setIdentifier(account.identifier)
-    setPassword(account.password)
-    setError("")
-    setForgotOpen(false)
   }
 
   async function handleSignIn(event: FormEvent<HTMLFormElement>) {
@@ -146,7 +133,6 @@ export function LoginSurface() {
           {forgotOpen ? <p id="password-help" className={styles.notice}>{buildForgotPasswordPlan(identifier).nextAction}</p> : null}
           {error ? <p role="alert" className={styles.error}>{error}</p> : null}
           <button type="submit" disabled={loading || !canSignIn} className={styles.primaryButton}>{loading ? <LoaderCircle size={17} className={styles.spinner} aria-hidden="true" /> : null}{loading ? "Signing in…" : "Sign in"}{!loading ? <ArrowRight size={17} aria-hidden="true" /> : null}</button>
-          <details className={styles.demo}><summary>Explore with a demo</summary><div className={styles.demoOptions}>{demoAccounts.map((account) => <button key={account.identifier} type="button" disabled={loading} onClick={() => applyDemoAccount(account)}>Use {account.label}<ArrowRight size={14} aria-hidden="true" /></button>)}</div></details>
         </form> : <form onSubmit={handleAccessRequest} className={styles.form} aria-busy={loading}>
           <label className={styles.field}>Name<input required minLength={2} maxLength={120} autoComplete="name" disabled={loading} value={requestName} onChange={(event) => setRequestName(event.target.value)} placeholder="Your name" /></label>
           <label className={styles.field}>Email<input required type="email" maxLength={254} autoComplete="email" disabled={loading} value={requestEmail} onChange={(event) => setRequestEmail(event.target.value)} placeholder="you@example.com" /></label>

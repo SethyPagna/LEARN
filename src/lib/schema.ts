@@ -1,8 +1,8 @@
 import crypto from "node:crypto"
 import { quizQuestions } from "./quiz-data"
-import { hashPassword } from "./auth"
-import { query, type DatabaseClient } from "./db"
-import { starterAccounts } from "./starter-accounts"
+import { createSessionToken, hashPassword } from "./auth"
+import { getMergedEnv, query, type DatabaseClient } from "./db"
+import { configuredStarterPassword, starterAccounts } from "./starter-accounts"
 
 let ensurePromise: Promise<void> | null = null
 
@@ -37,7 +37,12 @@ async function seedUser(client: DatabaseClient, input: {
 }
 
 async function seedStarterData(client: DatabaseClient) {
-  for (const account of starterAccounts) await seedUser(client, account)
+  const env = await getMergedEnv()
+  for (const account of starterAccounts) {
+    const password = configuredStarterPassword(account.id, env)
+    if (!password && account.role !== "admin") continue
+    await seedUser(client, { ...account, password: password ?? createSessionToken() })
+  }
 
   await client.query(
     `INSERT INTO workspaces (id, owner_user_id, name)

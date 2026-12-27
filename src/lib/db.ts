@@ -45,7 +45,7 @@ function getProcessEnv(): RuntimeEnv {
   return typeof process === "undefined" ? {} : process.env
 }
 
-async function getMergedEnv(): Promise<RuntimeEnv> {
+export async function getMergedEnv(): Promise<RuntimeEnv> {
   const bindings = await import("./cloudflare").then((module) => module.getCloudflareBindings())
   const bindingEnv = bindings ? Object.fromEntries(
     Object.entries(bindings).filter((entry): entry is [string, string] => typeof entry[1] === "string"),
