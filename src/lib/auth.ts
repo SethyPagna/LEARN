@@ -5,7 +5,7 @@ const PASSWORD_ITERATIONS = 100_000
 const PASSWORD_KEY_LENGTH = 64
 const SESSION_TOKEN_BYTES = 32
 
-function timingSafeEqualText(first: string, second: string) {
+export function timingSafeEqualText(first: string, second: string) {
   const firstBuffer = Buffer.from(first)
   const secondBuffer = Buffer.from(second)
   if (firstBuffer.length !== secondBuffer.length) return false
