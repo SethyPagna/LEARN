@@ -1,7 +1,7 @@
 import { cookies } from "next/headers"
 import { buildProviderAdminSummary, decryptProviderSecret, encryptProviderSecret, maskProviderSecret, normalizeProviderConfigInput, type ProviderConfigInput, type SerializedProviderConfig } from "./ai/provider-admin"
 import type { AiProviderKey } from "./ai/providers"
-import { createSessionToken, hashPassword, hashSessionToken, verifyPassword } from "./auth"
+import { createSessionToken, hashPassword, hashSessionToken } from "./auth"
 import { query } from "./db"
 import { buildFeedRankCacheEntries, feedTopicKey, selectCachedFeedLessons, type FeedRankCacheEntry } from "./feed-cache"
 import { buildLearningSnapshot, type TopicAnswer } from "./learning"
@@ -20,6 +20,7 @@ import {
 import { buildGamePracticeSessionDraft, buildQuizPracticeSessionDraft, buildReviewCardsFromPracticeItems, type PracticeSessionDraft, type PracticeSessionQuestion } from "./practice-sessions"
 import { createId, ensureDatabase, logAudit } from "./schema"
 import { normalizeConnectionInput, normalizeSocialActionInput, normalizeSocialTargetType } from "./sharing"
+import { verifyAccountPassword } from "./starter-accounts"
 import { blankDeckTitle, blankDocTitle, blankSheetTitle } from "./studio-defaults"
 
 export const SESSION_COOKIE = "learn_session"
@@ -213,7 +214,7 @@ export async function authenticateUser(identifier: string, password: string) {
     [identifier.trim()],
   )
   const row = result.rows[0]
-  if (!row || !(await verifyPassword(password, String(row.password_hash)))) {
+  if (!row || !(await verifyAccountPassword({ query }, { id: String(row.id), passwordHash: String(row.password_hash) }, password))) {
     return null
   }
 

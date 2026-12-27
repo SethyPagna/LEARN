@@ -1,6 +1,7 @@
 import crypto from "node:crypto"
 import { quizQuestions } from "./quiz-data"
-import { hashPassword } from "./auth"
+import { createSessionToken, hashPassword } from "./auth"
+import { configuredStarterPassword } from "./starter-accounts"
 import { query, type DatabaseClient } from "./db"
 
 let ensurePromise: Promise<void> | null = null
@@ -428,17 +429,20 @@ async function seedStarterData(client: DatabaseClient) {
     username: "admin",
     email: "admin@learn.local",
     name: "LEARN Admin",
-    password: "Admin123456!",
+    password: configuredStarterPassword("user_admin") ?? createSessionToken(),
     role: "admin",
   })
-  await seedUser(client, {
-    id: "user_learner",
-    username: "learner",
-    email: "learner@learn.local",
-    name: "Demo Learner",
-    password: "Learn123456!",
-    role: "learner",
-  })
+  const learnerPassword = configuredStarterPassword("user_learner")
+  if (learnerPassword) {
+    await seedUser(client, {
+      id: "user_learner",
+      username: "learner",
+      email: "learner@learn.local",
+      name: "Demo Learner",
+      password: learnerPassword,
+      role: "learner",
+    })
+  }
 
   await client.query(
     `INSERT INTO workspaces (id, owner_user_id, name)

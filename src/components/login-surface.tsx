@@ -21,11 +21,6 @@ import { buildAuthEntryPlan, buildForgotPasswordPlan, safeRedirectPath } from "@
 import { applyLocaleToDocument, readStoredLocale, writeStoredLocale } from "@/lib/i18n/locale-storage"
 import { languageNames, supportedLocales, type SupportedLocale } from "@/lib/i18n/vocabulary"
 
-const demoAccounts = [
-  { label: "Admin", identifier: "admin", password: "Admin123456!", detail: "Full provider, audit, and workspace controls." },
-  { label: "Learner", identifier: "learner", password: "Learn123456!", detail: "Clean learner workspace for daily study." },
-]
-
 const requestRoles = [
   { label: "Learner", value: "learner" },
   { label: "Teacher", value: "teacher" },
@@ -83,14 +78,6 @@ export function LoginSurface() {
     setLocaleState(nextLocale)
     writeStoredLocale(nextLocale)
     setLanguageOpen(false)
-  }
-
-  function applyDemoAccount(account: (typeof demoAccounts)[number]) {
-    setMode("signin")
-    setIdentifier(account.identifier)
-    setPassword(account.password)
-    setError("")
-    setSuccess("")
   }
 
   async function handleSignIn(event: FormEvent<HTMLFormElement>) {
@@ -179,28 +166,6 @@ export function LoginSurface() {
             </div>
           </div>
 
-          <details className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-white/10 dark:bg-black/24">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-xs font-semibold uppercase tracking-[0.16em] text-slate-500 dark:text-white/42">
-              Demo access
-              <span className="rounded-full bg-white px-2 py-1 text-[0.66rem] tracking-normal text-slate-700 dark:bg-white/8 dark:text-white/70">{demoAccounts.length} accounts</span>
-            </summary>
-            <div className="mt-3 grid gap-2">
-              {demoAccounts.map((account) => (
-                <button
-                  key={account.identifier}
-                  type="button"
-                  onClick={() => applyDemoAccount(account)}
-                  className="flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-3 py-2 text-left transition hover:border-emerald-400 hover:bg-emerald-50 dark:border-white/10 dark:bg-white/[0.045] dark:hover:border-emerald-300/50 dark:hover:bg-emerald-300/10"
-                >
-                  <span>
-                    <span className="block text-sm font-semibold">{account.label}</span>
-                    <span className="block text-xs text-slate-500 dark:text-white/50">{account.detail}</span>
-                  </span>
-                  <ArrowRight className="h-4 w-4 shrink-0" />
-                </button>
-              ))}
-            </div>
-          </details>
         </section>
 
         <section className="flex min-w-0 items-center justify-center py-4 lg:py-0 lg:pl-6">
@@ -295,22 +260,6 @@ export function LoginSurface() {
 
             {mode === "signin" ? (
               <form onSubmit={handleSignIn} className="mt-5 grid gap-4">
-                <div className="grid gap-2 sm:grid-cols-2">
-                  {demoAccounts.map((account) => (
-                    <button
-                      key={account.identifier}
-                      type="button"
-                      onClick={() => applyDemoAccount(account)}
-                      className="group flex items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-left transition hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-50 active:scale-[0.99] dark:border-white/10 dark:bg-white/[0.045] dark:hover:border-emerald-300/50 dark:hover:bg-emerald-300/10"
-                    >
-                      <span>
-                        <span className="block text-sm font-semibold">Use {account.label}</span>
-                        <span className="block text-xs text-slate-500 dark:text-white/50">{account.identifier}</span>
-                      </span>
-                      <ArrowRight className="h-4 w-4 shrink-0 text-slate-400 transition group-hover:text-emerald-600 dark:group-hover:text-emerald-200" />
-                    </button>
-                  ))}
-                </div>
                 <label className="grid gap-2 text-sm font-semibold">
                   Username or email
                   <input
@@ -318,7 +267,7 @@ export function LoginSurface() {
                     onChange={(event) => setIdentifier(event.target.value)}
                     autoComplete="username"
                     className="h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-medium text-slate-950 outline-none transition placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white dark:border-white/10 dark:bg-white/[0.055] dark:text-white dark:focus:border-emerald-300"
-                    placeholder="admin or learner"
+                    placeholder="Username or email"
                   />
                 </label>
                 <label className="grid gap-2 text-sm font-semibold">

@@ -134,7 +134,7 @@ export function buildAuthEntryPlan(input: {
   const hasPassword = Boolean(input.password)
   return {
     label: hasIdentifier && hasPassword ? "Ready to sign in" : "Credentials needed",
-    nextAction: hasIdentifier && hasPassword ? "Open your workspace." : "Use your account or fill a demo account.",
+    nextAction: hasIdentifier && hasPassword ? "Open your workspace." : "Enter your username or email and password.",
     tone: hasIdentifier && hasPassword ? "good" as const : "watch" as const,
   }
 }

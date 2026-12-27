@@ -4,14 +4,16 @@ LEARN is a Cloudflare-first study workspace with notes, native docs, sheets, sli
 
 The deployable app name is `learn`. Each sibling app should use separate Cloudflare resources; this repo only creates or modifies `learn-*` resources.
 
-## Default Login
+## First Login
 
-The first database setup seeds two accounts:
+LEARN has no default password. Choose your own, at least 12 characters long, before the first sign-in:
 
-- Admin: `admin` / `Admin123456!`
-- Learner: `learner` / `Learn123456!`
+- `LEARN_ADMIN_PASSWORD` sets the password for the `admin` account. Until it is set, a new `admin` account cannot sign in.
+- `LEARN_LEARNER_PASSWORD` is optional. It adds a `learner` account for trying the app as a student.
 
-Change these before using real learner data.
+For local work, put them in `.dev.vars`. On Cloudflare, store them as secrets. To change a password later, change its value and sign in with the new one, which also ends that account's other sessions.
+
+Earlier versions published fixed passwords for these two accounts. They no longer work.
 
 ## Cloudflare Resources
 
@@ -38,11 +40,13 @@ Set production secrets with Wrangler or the Cloudflare dashboard:
 
 ```powershell
 ops\run\bin\pnpm.cmd exec wrangler secret put SESSION_SECRET
+ops\run\bin\pnpm.cmd exec wrangler secret put LEARN_ADMIN_PASSWORD
 ops\run\bin\pnpm.cmd exec wrangler secret put CLOUDFLARE_AI_GATEWAY_TOKEN
 ```
 
 For Vercel and Docker, also set:
 
+- `LEARN_ADMIN_PASSWORD`
 - `CLOUDFLARE_ACCOUNT_ID`
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_D1_DATABASE_ID`
