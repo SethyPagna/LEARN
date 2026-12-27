@@ -260,7 +260,9 @@ async function tour(browser: Browser, base: string, size: SizeName, signedIn: bo
   })
   if (signedIn) {
     const admin = starterAccounts[0]
-    const login = await context.request.post(`${base}/api/auth/login`, { data: { identifier: admin.username, password: admin.password } })
+    const password = process.env.LEARN_ADMIN_PASSWORD
+    if (!password) throw new Error("Set LEARN_ADMIN_PASSWORD to the local admin password first.")
+    const login = await context.request.post(`${base}/api/auth/login`, { data: { identifier: admin.username, password } })
     if (!login.ok()) throw new Error(`Signing in with the starter admin account failed (HTTP ${login.status()}). Was the local database reset or the password changed?`)
   }
   fs.mkdirSync(path.join(outDir, size), { recursive: true })

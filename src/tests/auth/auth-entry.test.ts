@@ -34,7 +34,7 @@ test("access request validation blocks weak request details", () => {
 test("auth entry plan guides sign in and access request states", () => {
   assert.deepEqual(buildAuthEntryPlan({ identifier: "", mode: "signin", password: "" }), {
     label: "Credentials needed",
-    nextAction: "Use your account or fill a demo account.",
+    nextAction: "Enter your username or email and password.",
     tone: "watch",
   })
   assert.deepEqual(buildAuthEntryPlan({ identifier: "admin", mode: "signin", password: "secret" }), {

@@ -42,7 +42,7 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..
 const BASE_URL = process.env.AUDIT_BASE_URL || "http://localhost:3111"
 const REPORT_PATH = path.resolve(REPO_ROOT, process.env.AUDIT_REPORT || "ops/docs/audits/browser-ux-audit.json")
 const LOGIN_USER = process.env.AUDIT_USER || "admin"
-const LOGIN_PASSWORD = process.env.AUDIT_PASSWORD || "Admin123456!"
+const LOGIN_PASSWORD = process.env.AUDIT_PASSWORD || process.env.LEARN_ADMIN_PASSWORD || ""
 const SHOT_DIR = process.env.AUDIT_SHOTS ? path.resolve(process.env.AUDIT_SHOTS) : null
 
 const ROUTES = ["/dashboard", "/canvas", "/notes", "/practice", "/social", "/calendar", "/settings", "/ai", "/live"]

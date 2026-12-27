@@ -19,14 +19,18 @@ Double-click a file in the project folder. Needs [Node.js](https://nodejs.org) 2
 
 Local data (accounts, notes, designs, chats, uploads) lives in `.wrangler\state`. Cleaning caches and deploying never touch it; only **Reset local data** in `tools.bat` deletes it, after you type `RESET`.
 
-## Default Login
+## First Login
 
-The first database setup seeds two accounts:
+LEARN has no default password. Choose your own, at least 12 characters long, before the first sign-in:
 
-- Admin: `admin` / `Admin123456!`
-- Learner: `learner` / `Learn123456!`
+- `LEARN_ADMIN_PASSWORD` sets the password for the `admin` account. Until it is set, a new `admin` account cannot sign in.
+- `LEARN_LEARNER_PASSWORD` is optional. It adds a `learner` account for trying the app as a student.
 
-Change these before using real learner data.
+For local work, put them in `ops\cloudflare\.dev.vars`. On Cloudflare, store them as secrets. To change a password later, change its value and sign in with the new one, which also ends that account's other sessions.
+
+Earlier versions published fixed passwords for these two accounts. They no longer work.
+
+`test.bat tour` signs in as `admin`, so set `LEARN_ADMIN_PASSWORD` in the same terminal first.
 
 ## Cloudflare Resources
 
@@ -58,11 +62,13 @@ Set production secrets with Wrangler or the Cloudflare dashboard:
 
 ```powershell
 ops\run\bin\pnpm.cmd exec wrangler secret put SESSION_SECRET
+ops\run\bin\pnpm.cmd exec wrangler secret put LEARN_ADMIN_PASSWORD
 ops\run\bin\pnpm.cmd exec wrangler secret put CLOUDFLARE_AI_GATEWAY_TOKEN
 ```
 
 For Vercel and Docker, also set:
 
+- `LEARN_ADMIN_PASSWORD`
 - `CLOUDFLARE_ACCOUNT_ID`
 - `CLOUDFLARE_API_TOKEN`
 - `CLOUDFLARE_D1_DATABASE_ID`
